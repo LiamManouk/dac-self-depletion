@@ -24,3 +24,27 @@ Step 1 only builds and sanity-checks the hourly box model and runs the
 {size x W x r} grid with excess = 0 at the hub sites (no near-ground excess
 yet — that is H2's job). See `src/self_depletion.py`,
 `results/self_depletion_annual.csv`, `results/figures/self_depletion_loss_vs_size.png`.
+
+## Step 1 results
+
+Sanity check (0.5 Mt, W=1 km, r=1): 1.70 ppm at h=1000m/u=5m/s (expected ~2),
+38.68 ppm at h=100m/u=2m/s (expected ~40). Both OK.
+
+Annual capture loss at the H1 test point (0.5 Mt/yr, W=1 km, r=0.5), 2023:
+
+| Site | Annual loss | Hours >5% loss | Day loss | Night loss |
+|---|---|---|---|---|
+| Stratos TX | 4.5% | 21% | 2.9% | 6.0% |
+| Project Cypress LA | 5.7% | 27% | 2.9% | 8.4% |
+| Mammoth Iceland | 7.0% | 29% | 4.7% | 9.2% |
+| Phlair Alberta | 8.5% | 46% | 5.9% | 11.2% |
+| German site (Berlin-Marzahn) | 5.0% | 23% | 2.7% | 7.3% |
+
+Night-time loss runs ~1.5-2x day-time loss at every site, consistent with
+stable nocturnal boundary layers trapping depleted air near the plant. Even
+at r=1 (the formula's mildest recirculation case), all 5 sites still show
+2.5-4.9% annual loss at this size/width — well above the <1% refutation bar.
+
+**H1: alive, not refuted.** 4 of 5 sites already exceed the 5% annual-loss
+threshold at the literal test point (0.5 Mt / 1 km / r=0.5); the refutation
+condition (<1% at all sites even at r=1) does not hold anywhere in the grid.

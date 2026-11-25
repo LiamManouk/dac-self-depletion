@@ -3,13 +3,14 @@
 Run as: python3 src/run_self_depletion.py
 """
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_weather import fetch_weather_for_sites  # noqa: E402
+from fetch_weather import fetch_weather  # noqa: E402
 from self_depletion import C_REF_PPM, inlet_concentration, molar_air_density, nominal_uptake_rate, run_hourly, annual_summary  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +33,32 @@ RECIRCULATIONS = [0.25, 0.5, 1.0]
 START_DATE, END_DATE = "2023-01-01", "2023-12-31"
 
 H1_SIZE, H1_WIDTH, H1_R = 500_000, 1_000, 0.5
+
+
+def fetch_weather_resilient(sites, start_date, end_date, retry_wait_s=20, max_wait_s=900):
+    """Fetch each site, retrying on Open-Meteo's shared-IP rate limit until
+    the quota opens up again (it has been observed to reset and immediately
+    get re-exhausted by other traffic sharing the proxy, so a single retry
+    is not enough). Already-cached sites succeed immediately.
+
+    Caps total wait per site at max_wait_s so a truly dead quota surfaces as
+    an error instead of hanging indefinitely.
+    """
+    out = {}
+    for name, (lat, lon) in sites.items():
+        waited = 0
+        while True:
+            try:
+                out[name] = fetch_weather(name, lat, lon, start_date, end_date)
+                print(f"  fetched {name}")
+                break
+            except RuntimeError as exc:
+                if "rate limit" not in str(exc) or waited >= max_wait_s:
+                    raise
+                print(f"  {name}: rate-limited, retrying in {retry_wait_s}s (waited {waited}s so far)")
+                time.sleep(retry_wait_s)
+                waited += retry_wait_s
+    return out
 
 
 def sanity_check():
@@ -122,7 +149,7 @@ def main():
     sanity_check()
 
     print("\nFetching weather...")
-    weather_by_site = fetch_weather_for_sites(SITES, START_DATE, END_DATE)
+    weather_by_site = fetch_weather_resilient(SITES, START_DATE, END_DATE)
 
     print("Running grid...")
     grid_df = run_grid(weather_by_site)

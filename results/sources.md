@@ -12,6 +12,12 @@ the DAC equipment itself.
   Stratos in Ector County](https://pboilandgasmagazine.com/oxy-begins-construction-of-dac-facility-stratos-in-ector-county/)
 - Plant nameplate ~500,000 t CO2/yr (matches H1's 0.5 Mt/yr case).
 
+**Update (airflow verification):** the Texas RRC Class VI permit 55294
+(Brown Pelican; [fact sheet](https://www.rrc.texas.gov/media/q5pgufv3/02-20241014-oxy-brp-fact-sheet.pdf))
+puts the CO2 wells at ~31.765N 102.73W, and Sentinel-2 imagery shows the
+plant pad at **31.794N 102.699W**. That is ~14 km from the coordinates above,
+which Step 1 and H2 still use (same broad weather area, small effect).
+
 ## Project Cypress (Climeworks portion), Calcasieu Parish, LA, USA
 - **Approx. coordinates:** 30.18 N, -93.56 W (~2 miles SE of Vinton, LA)
 - **Source:** [DOE EIS-0567 scoping documents — Project Cypress Regional DAC

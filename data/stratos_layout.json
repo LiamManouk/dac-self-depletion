@@ -1,0 +1,16 @@
+{
+  "source": "Sentinel-2 L2A S2B_13SGR_20260802_0_L2A (10 m), measured in this project; site located via Texas RRC Class VI permit 55294 (Brown Pelican, wells at ~31.765N 102.73W)",
+  "confidence": "probable: 5 parallel stripes on the plant pad match a contactor bank in size (~0.29 Mt/yr at Carbon Engineering's 22 t/m2/yr), but 10 m pixels cannot confirm it",
+  "centre_lat": 31.7942,
+  "centre_lon": -102.6990,
+  "n_rows": 5,
+  "row_length_m": 130,
+  "row_spacing_m": 43,
+  "row_axis_azimuth_deg": 74,
+  "intake_face_azimuth_deg": 164,
+  "intake_face_note": "assumed: intake faces SSE, into the prevailing southerly wind; reversed in sensitivity",
+  "slab_height_m": 20,
+  "slab_depth_m": 7,
+  "fan_velocity_m_s": 1.25,
+  "capture_fraction": 0.745
+}

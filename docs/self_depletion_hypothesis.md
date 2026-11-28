@@ -273,3 +273,64 @@ hundred $/t that is on the order of $10–20M per year.
   real layout, plant-scale self-depletion is not material for Stratos as
   built.
 - **P3, timing:** at least 60% of the annual lost capture happens at night.
+
+### Results of the airflow verification
+
+**Real layout found.** The Texas RRC permit (Class VI 55294, Brown Pelican)
+puts the CO2 wells at ~31.765N 102.73W; the plant pad sits just north at
+**31.794N 102.699W** (~14 km from the town-centre coordinates used for
+"Stratos TX" in Step 1 and H2). Sentinel-2 (2 Aug 2026) shows a probable
+contactor bank: **5 parallel rows, 43 m apart, ~130 m long, long axis 74°**
+(`data/stratos_layout.json`, `results/figures/stratos_layout_sentinel2.png`).
+At Carbon Engineering's 22 t/m2/yr that is ~0.29 Mt/yr, close to the permit's
+first-phase 0.385 Mt/yr. Not confirmed: 10 m pixels cannot prove these
+stripes are contactors. Published descriptions say CE contactors blow air
+sideways through the packing (fans ~8.5 m across), so the exhaust leaves the
+back face of each row.
+
+**Annual capture loss, this bank, 2023 weather** (`results/airflow_stratos_summary.csv`):
+
+| Model | Annual loss |
+|---|---|
+| Airflow 3D, exhaust out the back face (supported by public descriptions) | 43% |
+| Airflow 3D, intake facing the other way | 44% |
+| Airflow 3D, exhaust blown upward (design alternative) | 24% |
+| Plume estimate, same width (130 m) and depth (179 m) | 25% |
+| Box model, r = 0.25 / 0.5 / 1 | 20% / 13% / 8% |
+
+**Pre-registered checks:**
+- P1 (within 2x of the plume estimate): met formally (43% vs 25%, ratio 1.7).
+- P2 (>= 1%, material): met.
+- P3 (>= 60% of lost capture at night): **not met**, 55% (exhaust-up: 64%).
+
+**Why the airflow number is not credible as a magnitude.** It shows > 5% loss
+in every hour of the year, ~39% even on windy days, and the worst wind
+direction is *along* the rows. That pattern comes from the model's main
+simplification: wind is assumed to pass straight through the 20 m contactor
+walls, and the fans keep reprocessing the same near-ground air. Real walls
+push excess wind over the top and create turbulent wakes, and real fans pull
+air in from above. Both bring in fresh air between rows 43 m apart, and
+neither is in the model. The airflow model therefore overstates the
+row-to-row loss. It can neither confirm nor correct the earlier numbers;
+it only moves the uncertainty to the near field, which needs CFD with
+porous, fan-driven walls.
+
+**What is robust:**
+1. The real bank is compact (~130 m across, not the 1 km front assumed in
+   H1). Every model, including the most optimistic one (box model, r = 1),
+   puts this geometry at >= 8% loss.
+2. The open question is now mixing between rows behind 20 m walls, not
+   weather or boundary-layer depth.
+
+**Decisive, cheap test: measure it.** The model predicts the back row's
+intake sees a median **100 ppm (day) / 142 ppm (night)** less CO2 than the
+front row, with > 10 ppm difference in 86% of hours. Even if that is
+overstated 5–10x, 10–30 ppm is easy to measure (low-cost NDIR sensors are
+accurate to ~±3 ppm). Plan:
+- CO2 sensors at the intake face of the front and back rows, 5 m and 15 m up,
+  plus a 10 m upwind reference mast and a wind vane.
+- 2–4 weeks, covering southerly wind (across the rows), wind along the rows,
+  and calm nights.
+- Simplest of all: ask the operator for their contactor inlet CO2 data.
+  Tracking capture per contactor almost certainly requires inlet CO2
+  analysers already.

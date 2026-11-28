@@ -105,6 +105,31 @@ measurements, public, no account):
   incoming air); and the local 30-day 5th-percentile baseline.
 - The 2025 CAMS run below stays as a second, independent estimate.
 
+## H2 results (2023, CarbonTracker — primary rerun)
+
+Critical size S\* at W = 1 km, r = 0.5, with the 2025 CAMS run for comparison:
+
+| Site | Mean excess | Day / night | Corr. excess vs. depletion | S\* 2023 CT | S\* 2025 CAMS | Net capture at 0.5 Mt |
+|---|---|---|---|---|---|---|
+| Stratos TX | 2.2 ppm | 2.1 / 2.4 | 0.05 | ~46 kt | ~117 kt | 96.0% |
+| Project Cypress LA | 6.9 ppm | 4.3 / 9.5 | 0.46 | ~111 kt | ~154 kt | 95.8% |
+| Mammoth Iceland | 0.4 ppm | 0.1 / 0.7 | 0.33 | ~4 kt | ~3 kt | 93.1% |
+| Phlair Alberta | 6.7 ppm | 5.3 / 8.2 | 0.42 | ~69 kt | ~16 kt | 92.8% |
+| German site (Berlin-Marzahn) | 7.4 ppm | 5.8 / 8.9 | 0.40 | ~137 kt | ~198 kt | 96.6% |
+
+Both sensitivity baselines give the same order of magnitude (boundary-layer
+mean: 1–116 kt; local baseline: 27–156 kt). Across all W x r, S\* spans
+~1 kt to ~0.8 Mt (Berlin, W = 3 km, r = 1).
+
+**H2: holds at all 5 sites, and the conclusion matches the 2025 CAMS run.**
+S\* sits well below hub scale everywhere at the H1 geometry; a 0.5 Mt plant
+gets 93–97% of nameplate with natural excess included. Only the widest,
+lowest-recirculation layouts bring S\* near hub size (Berlin ~0.8 Mt,
+Cypress ~0.7 Mt). Excess and depletion again peak together (positive
+correlation everywhere). Excess is smaller than in CAMS, as expected from the
+~300 km grid; Phlair moves the most (16 -> 69 kt), Mammoth stays unreliable
+(excess below 1 ppm).
+
 ## H2 results (2025, CAMS modelled CO2, see deviations above)
 
 Natural excess vs. ocean reference, and critical size S\* at W = 1 km, r = 0.5:

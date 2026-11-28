@@ -18,6 +18,26 @@ Refuted if annual capture loss < 1% at all sites even with r = 1.
 A critical plant size exists where self-depletion equals the natural
 near-ground excess (from `table_2023.parquet`).
 
+## H2 test definition (fixed before looking at excess data)
+
+- **Natural excess** `e(t)`: hourly near-ground CO2 minus the 420 ppm
+  reference, per site, 2023. Can be negative (daytime photosynthesis).
+- **Net capture ratio** for a plant of size S: `R(S) = sum F_actual / sum F0`,
+  with `F_actual` from the box model using `C_bg = 420` plus the hourly `e(t)`.
+  `R > 1`: natural excess outweighs self-depletion. `R < 1`: self-depletion wins.
+- **Critical size S\***: the S where `R(S) = 1`, searched over 1 kt–10 Mt,
+  at the H1 configuration (W = 1 km, r = 0.5). Also reported for all
+  W x r grid combinations as sensitivity.
+- **H2 holds at a site** if S\* exists in that range. **H2 fails at a site**
+  if the annual-mean excess is <= 0 (nothing to cancel) or S\* lies outside
+  the range.
+- **Caveat stated in advance:** if mean excess > 0, R falls steadily as S grows,
+  so S\* exists almost automatically. The informative result is *where* S\*
+  falls relative to real plant sizes (1 kt pilots to 0.5–1 Mt hubs).
+- **Also reported:** correlation between hourly excess and hourly
+  depletion. Both should peak in calm night hours, which would mean the
+  plant loses most where nature gives most.
+
 ## Step 1 scope
 
 Step 1 only builds and sanity-checks the hourly box model and runs the

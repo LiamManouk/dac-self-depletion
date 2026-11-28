@@ -163,3 +163,40 @@ informative part:
 
 Limits: modelled CO2 (~40 km grid, 1 ppm steps), not measurements; 2025,
 not 2023; same box-model assumptions as Step 1 (r assumed, linear uptake).
+
+## Is it worth continuing? Literature check + physical estimate of r
+
+**Literature (Nov 2026 web search; paywalled full texts not read):**
+- Unit scale is studied: two 2025 large-eddy-simulation papers (Eftekharian
+  et al., UNSW) find depleted exhaust re-enters a single DAC unit's leeward
+  inlet at moderate/high wind and lowers its capture rate; they point to
+  unit spacing as the design lever.
+- Spacing rules of thumb exist: APS 2011 used 250 m between contactors and
+  ~1.5 km2 per Mt/yr "like a wind farm"; a 10 kt moisture-swing array was
+  laid out with wind-field simulation; IEA/WRI give 0.4–1.7 km2 per Mt.
+- National Academies (2019) and a UK government evidence review list local
+  CO2 depletion around DAC plants as a recognised but under-studied issue.
+- **Not found:** a whole-plant estimate over a full year of real weather
+  that includes stable night-time boundary layers, or a comparison with
+  natural near-ground excess. That is the gap this project fills.
+
+**Physical estimate of r** (`src/estimate_r.py`, `results/r_estimate.csv`):
+depleted air from upstream rows only mixes up to the height a plume reaches
+while crossing the plant (Briggs/Pasquill dispersion, stability class from
+wind and day/night, 15 m release height). 0.5 Mt/yr, W = 1 km, 2023 weather:
+
+| Layout | Plant depth | Median r (day / night) | Annual loss (5 sites) |
+|---|---|---|---|
+| Compact, 0.5 km2/Mt (WRI) | 250 m | 0.09–0.19 / 0.14–0.41 | 6.3–9.4% |
+| Spread, 1.5 km2/Mt (APS) | 750 m | 0.19–0.43 / 0.22–0.70 | 3.7–6.2% |
+
+(Night range covers clear vs. overcast skies; no cloud data used.)
+
+Step 1's assumed r = 0.5 (4.5–8.5% loss) sits inside this range, and slightly
+on the optimistic side for compact plants. Left out: plume rise, turbulence
+from the plant's own structures, side inflow (all reduce loss); unit-level
+re-entrainment from the LES papers (adds loss).
+
+**Verdict: worth continuing.** The physically based loss is 4–9%, well above
+the 1–2% level where the topic would not matter, and no published study
+covers it at plant scale with real annual weather.

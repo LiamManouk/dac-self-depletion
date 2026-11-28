@@ -90,6 +90,21 @@ at r=1 (the formula's mildest recirculation case), all 5 sites still show
 threshold at the literal test point (0.5 Mt / 1 km / r=0.5); the refutation
 condition (<1% at all sites even at r=1) does not hold anywhere in the grid.
 
+### H2 rerun on 2023 data (decided before computing)
+
+The original file stayed unreachable, so 2023 near-ground CO2 is rebuilt
+from NOAA CarbonTracker CT2026 (an atmospheric model kept in line with CO2
+measurements, public, no account):
+- Grid 3° lon x 2° lat (~300 x 220 km), 3-hourly, interpolated linearly
+  to hourly. Much coarser than CAMS: local excess is smeared over the cell.
+- Year 2023, matching the plan and Step 1's weather.
+- **Primary:** lowest model level, excess vs. the same ocean reference points
+  (nearest grid cell). Same S\* definition and verdict rule as above.
+- **Sensitivity (reported, not used for the verdict):** boundary-layer-mean
+  CO2 vs. the same reference (closer to what the box model assumes for
+  incoming air); and the local 30-day 5th-percentile baseline.
+- The 2025 CAMS run below stays as a second, independent estimate.
+
 ## H2 results (2025, CAMS modelled CO2, see deviations above)
 
 Natural excess vs. ocean reference, and critical size S\* at W = 1 km, r = 0.5:

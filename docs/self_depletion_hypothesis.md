@@ -89,3 +89,37 @@ at r=1 (the formula's mildest recirculation case), all 5 sites still show
 **H1: alive, not refuted.** 4 of 5 sites already exceed the 5% annual-loss
 threshold at the literal test point (0.5 Mt / 1 km / r=0.5); the refutation
 condition (<1% at all sites even at r=1) does not hold anywhere in the grid.
+
+## H2 results (2025, CAMS modelled CO2, see deviations above)
+
+Natural excess vs. ocean reference, and critical size S\* at W = 1 km, r = 0.5:
+
+| Site | Mean excess | Day / night | Corr. excess vs. depletion | S\* (ocean ref.) | S\* (local baseline) | Net capture at 0.5 Mt |
+|---|---|---|---|---|---|---|
+| Stratos TX | 5.9 ppm | 5.6 / 6.1 | 0.11 | ~117 kt | ~63 kt | 96.7% |
+| Project Cypress LA | 16.8 ppm | 8.1 / 25.4 | 0.67 | ~154 kt | ~157 kt | 94.4% |
+| Mammoth Iceland | 0.5 ppm | -0.4 / 1.5 | 0.41 | ~3 kt | ~27 kt | 91.6% |
+| Phlair Alberta | 2.3 ppm | 1.9 / 2.6 | 0.21 | ~16 kt | ~50 kt | 90.7% |
+| German site (Berlin-Marzahn) | 14.8 ppm | 11.6 / 18.0 | 0.67 | ~198 kt | ~180 kt | 96.4% |
+
+Across all W x r combinations, S\* spans ~1 kt (Mammoth, W = 300 m, r = 0.25)
+to ~1.2 Mt (Berlin, W = 3 km, r = 1).
+
+**H2: holds at all 5 sites.** Mean excess is positive everywhere and S\* falls
+inside 1 kt–10 Mt. As stated in advance, this was close to automatic. The
+informative part:
+
+- **S\* is below hub scale everywhere** at the H1 geometry (3–200 kt vs.
+  0.5–1 Mt hubs). A 0.5 Mt plant gets 91–97% of nameplate even with the
+  natural excess included: the excess offsets only part of the self-depletion.
+- **Geometry can move S\* to hub scale.** A wide, low-recirculation plant (3 km,
+  r = 1) pushes S\* to 0.7–1.2 Mt at Stratos, Cypress and Berlin.
+- **Excess and depletion peak together** (positive correlation at all sites,
+  0.67 at Cypress and Berlin): calm nights bring both the most natural
+  CO2 and the worst self-depletion, so nature partly buffers the plant
+  exactly when it needs it.
+- **Mammoth is unreliable:** its 0.5 ppm mean excess is below the source's
+  1 ppm resolution, and S\* moves from ~3 kt to ~27 kt between baselines.
+
+Limits: modelled CO2 (~40 km grid, 1 ppm steps), not measurements; 2025,
+not 2023; same box-model assumptions as Step 1 (r assumed, linear uptake).

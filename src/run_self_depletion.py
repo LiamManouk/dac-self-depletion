@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_weather import fetch_weather  # noqa: E402
@@ -35,30 +36,31 @@ START_DATE, END_DATE = "2023-01-01", "2023-12-31"
 H1_SIZE, H1_WIDTH, H1_R = 500_000, 1_000, 0.5
 
 
-def fetch_weather_resilient(sites, start_date, end_date, retry_wait_s=20, max_wait_s=900):
-    """Fetch each site, retrying on Open-Meteo's shared-IP rate limit until
-    the quota opens up again (it has been observed to reset and immediately
-    get re-exhausted by other traffic sharing the proxy, so a single retry
-    is not enough). Already-cached sites succeed immediately.
+def retry_on_rate_limit(label, fn, *args, retry_wait_s=20, max_wait_s=900):
+    """Call fn, retrying on Open-Meteo's shared-IP rate limit. The quota has
+    been observed to reset and be re-exhausted within minutes by other
+    traffic on the proxy, so one retry is not enough; max_wait_s caps it so a
+    dead quota still surfaces as an error."""
+    waited = 0
+    while True:
+        try:
+            result = fn(*args)
+            print(f"  fetched {label}")
+            return result
+        except (RuntimeError, requests.ConnectionError) as exc:
+            transient = isinstance(exc, requests.ConnectionError) or "rate limit" in str(exc)
+            if not transient or waited >= max_wait_s:
+                raise
+            print(f"  {label}: {type(exc).__name__}, retrying in {retry_wait_s}s (waited {waited}s so far)")
+            time.sleep(retry_wait_s)
+            waited += retry_wait_s
 
-    Caps total wait per site at max_wait_s so a truly dead quota surfaces as
-    an error instead of hanging indefinitely.
-    """
-    out = {}
-    for name, (lat, lon) in sites.items():
-        waited = 0
-        while True:
-            try:
-                out[name] = fetch_weather(name, lat, lon, start_date, end_date)
-                print(f"  fetched {name}")
-                break
-            except RuntimeError as exc:
-                if "rate limit" not in str(exc) or waited >= max_wait_s:
-                    raise
-                print(f"  {name}: rate-limited, retrying in {retry_wait_s}s (waited {waited}s so far)")
-                time.sleep(retry_wait_s)
-                waited += retry_wait_s
-    return out
+
+def fetch_weather_resilient(sites, start_date, end_date):
+    return {
+        name: retry_on_rate_limit(name, fetch_weather, name, lat, lon, start_date, end_date)
+        for name, (lat, lon) in sites.items()
+    }
 
 
 def sanity_check():

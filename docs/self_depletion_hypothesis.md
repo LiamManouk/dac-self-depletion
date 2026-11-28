@@ -246,3 +246,30 @@ hundred $/t that is on the order of $10–20M per year.
   depletion in calm, stable nights is not visibly addressed. Cost pressure
   (piping, land) pushes toward compact layouts, the direction that makes it
   worse. Internal design studies may exist but are not public.
+
+## Verification with an airflow model of the real Stratos layout (fixed before running)
+
+**Method.**
+1. Measure Stratos's contactor layout (rows, length, spacing, orientation)
+   from recent public Sentinel-2 satellite imagery.
+2. Airflow model (`src/airflow_model.py`): wind and turbulent mixing in the
+   lowest atmosphere are computed hour by hour from 2023 weather using standard
+   surface-layer theory. Air is carried from row to row along the wind.
+   Each contactor follows Carbon Engineering's published design: 20 m tall,
+   fans pushing air through at 1.25 m/s, and 74.5% of the CO2 removed from
+   the air that passes through (~22 t CO2 per m2 of intake face per year;
+   Keith et al. 2018). Each hour, the wind direction sets how many rows the
+   air crosses and how far apart they are along its path.
+3. Not modelled: air swirling back into the same unit, extra turbulence from
+   the plant's own structures, and air drawn in from the sides of the plant.
+   This is a 2D model (along the wind and vertical), not full 3D CFD.
+
+**Predictions (written before the airflow model is run):**
+- **P1, magnitude:** the airflow model's annual loss for the measured layout
+  is within a factor of 2 of the plume-based estimate (`src/estimate_r.py`)
+  for a plant of the same width and depth. Lower means the earlier numbers
+  overstated the effect; higher means they understated it.
+- **P2, materiality:** if the airflow model gives < 1% annual loss for the
+  real layout, plant-scale self-depletion is not material for Stratos as
+  built.
+- **P3, timing:** at least 60% of the annual lost capture happens at night.

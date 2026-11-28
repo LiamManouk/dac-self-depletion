@@ -1,0 +1,51 @@
+lever,site,night_sky,annual_loss,frac_hours_loss_gt_5pct
+"baseline: 1 km front, compact, 15 m release",Stratos TX,clear,0.0684355762315424,0.5573059360730593
+"baseline: 1 km front, compact, 15 m release",Stratos TX,overcast,0.06260634756611627,0.5252283105022831
+"baseline: 1 km front, compact, 15 m release",Project Cypress LA,clear,0.0894662046447322,0.7159817351598173
+"baseline: 1 km front, compact, 15 m release",Project Cypress LA,overcast,0.08019234310278989,0.6817351598173516
+"baseline: 1 km front, compact, 15 m release",Mammoth Iceland,clear,0.07701226872062006,0.522716894977169
+"baseline: 1 km front, compact, 15 m release",Mammoth Iceland,overcast,0.06971204249376695,0.4577625570776256
+"baseline: 1 km front, compact, 15 m release",Phlair Alberta,clear,0.09380612022167623,0.7410958904109589
+"baseline: 1 km front, compact, 15 m release",Phlair Alberta,overcast,0.08441646714570672,0.7059360730593607
+"baseline: 1 km front, compact, 15 m release",German site (Berlin-Marzahn),clear,0.07454155870614687,0.567351598173516
+"baseline: 1 km front, compact, 15 m release",German site (Berlin-Marzahn),overcast,0.06701545958552912,0.492351598173516
+"wide: 3 km front, same area",Stratos TX,clear,0.03562493049651372,0.1410958904109589
+"wide: 3 km front, same area",Stratos TX,overcast,0.034037012405125466,0.11815068493150685
+"wide: 3 km front, same area",Project Cypress LA,clear,0.04595479032304162,0.2839041095890411
+"wide: 3 km front, same area",Project Cypress LA,overcast,0.04358212048608878,0.238013698630137
+"wide: 3 km front, same area",Mammoth Iceland,clear,0.03899666451958694,0.2002283105022831
+"wide: 3 km front, same area",Mammoth Iceland,overcast,0.03700110892375963,0.18047945205479451
+"wide: 3 km front, same area",Phlair Alberta,clear,0.04888833087262212,0.3245433789954338
+"wide: 3 km front, same area",Phlair Alberta,overcast,0.04643919563661647,0.29029680365296806
+"wide: 3 km front, same area",German site (Berlin-Marzahn),clear,0.037898256331716174,0.18972602739726027
+"wide: 3 km front, same area",German site (Berlin-Marzahn),overcast,0.03593565344717331,0.16118721461187216
+"spread: 1 km front, 3x the area",Stratos TX,clear,0.04211849720822858,0.20810502283105023
+"spread: 1 km front, 3x the area",Stratos TX,overcast,0.03671302421643674,0.15399543378995434
+"spread: 1 km front, 3x the area",Project Cypress LA,clear,0.05797046811963702,0.3944063926940639
+"spread: 1 km front, 3x the area",Project Cypress LA,overcast,0.048110445670892954,0.34942922374429225
+"spread: 1 km front, 3x the area",Mammoth Iceland,clear,0.052128856916462296,0.2843607305936073
+"spread: 1 km front, 3x the area",Mammoth Iceland,overcast,0.044955173875244836,0.24691780821917808
+"spread: 1 km front, 3x the area",Phlair Alberta,clear,0.06155585193640145,0.4103881278538813
+"spread: 1 km front, 3x the area",Phlair Alberta,overcast,0.052113138636920464,0.35251141552511417
+"spread: 1 km front, 3x the area",German site (Berlin-Marzahn),clear,0.04784719973886653,0.2646118721461187
+"spread: 1 km front, 3x the area",German site (Berlin-Marzahn),overcast,0.040234606181489774,0.23778538812785388
+tall release: exhaust at 50 m,Stratos TX,clear,0.03597523011309023,0.13207762557077626
+tall release: exhaust at 50 m,Stratos TX,overcast,0.03493770722128153,0.12100456621004566
+tall release: exhaust at 50 m,Project Cypress LA,clear,0.046021932907903906,0.23881278538812786
+tall release: exhaust at 50 m,Project Cypress LA,overcast,0.044397880933537026,0.21038812785388128
+tall release: exhaust at 50 m,Mammoth Iceland,clear,0.0425240771548433,0.21164383561643835
+tall release: exhaust at 50 m,Mammoth Iceland,overcast,0.04138120212519958,0.19942922374429223
+tall release: exhaust at 50 m,Phlair Alberta,clear,0.0510044336425709,0.3050228310502283
+tall release: exhaust at 50 m,Phlair Alberta,overcast,0.04953898135132351,0.2827625570776256
+tall release: exhaust at 50 m,German site (Berlin-Marzahn),clear,0.03834303253027349,0.15993150684931506
+tall release: exhaust at 50 m,German site (Berlin-Marzahn),overcast,0.03703175800783909,0.1391552511415525
+"combined: 3 km front, 3x area, 50 m release",Stratos TX,clear,0.012564137438326961,0.019178082191780823
+"combined: 3 km front, 3x area, 50 m release",Stratos TX,overcast,0.012195749229793496,0.018378995433789954
+"combined: 3 km front, 3x area, 50 m release",Project Cypress LA,clear,0.01634668549326579,0.03333333333333333
+"combined: 3 km front, 3x area, 50 m release",Project Cypress LA,overcast,0.0157636036435147,0.032534246575342464
+"combined: 3 km front, 3x area, 50 m release",Mammoth Iceland,clear,0.015319591314990832,0.04246575342465753
+"combined: 3 km front, 3x area, 50 m release",Mammoth Iceland,overcast,0.014905543712419034,0.041666666666666664
+"combined: 3 km front, 3x area, 50 m release",Phlair Alberta,clear,0.018256332173117062,0.04680365296803653
+"combined: 3 km front, 3x area, 50 m release",Phlair Alberta,overcast,0.017731877163905896,0.0454337899543379
+"combined: 3 km front, 3x area, 50 m release",German site (Berlin-Marzahn),clear,0.01351419505205953,0.026484018264840183
+"combined: 3 km front, 3x area, 50 m release",German site (Berlin-Marzahn),overcast,0.013048384928417645,0.025684931506849314

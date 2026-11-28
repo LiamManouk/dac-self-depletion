@@ -200,3 +200,49 @@ re-entrainment from the LES papers (adds loss).
 **Verdict: worth continuing.** The physically based loss is 4–9%, well above
 the 1–2% level where the topic would not matter, and no published study
 covers it at plant scale with real annual weather.
+
+## How to fix it, and are big plants built for it?
+
+**Layout fixes** (`src/estimate_r.py`, `results/design_levers.csv`): same
+plume-based model, 0.5 Mt/yr, 2023 weather, mean over 5 sites and
+clear/overcast nights.
+
+| Layout | Annual loss |
+|---|---|
+| Baseline: 1 km front, compact (0.5 km2/Mt), exhaust at 15 m | 7.7% |
+| Wide: 3 km front, same land | 4.0% |
+| Spread: 1 km front, 3x the land | 4.8% |
+| Tall release: exhaust at 50 m | 4.2% |
+| Combined: 3 km front, 3x land, exhaust at 50 m | 1.5% |
+
+The combined layout recovers ~31 kt/yr of a 0.5 Mt plant. At several
+hundred $/t that is on the order of $10–20M per year.
+
+**Two scales of recirculation pull in different directions:**
+- *Unit scale* (exhaust looping back into the same unit): cooling-tower
+  practice, which Carbon Engineering's contactors come from, aligns a tower's
+  long axis *with* the wind, keeps generous gaps, and uses wind walls.
+- *Plant scale* (this project): wants a front that is *wide across* the wind
+  and shallow along it.
+- Both work together if the plant is many short units, each set to avoid
+  its own plume, laid out in one wide, shallow band across the prevailing
+  wind with gaps between them, with exhaust released upward.
+
+**What the public record shows about real plants:**
+- *Stratos (Carbon Engineering design):* slab contactors 20 m tall x 200 m
+  long with forced-draft fans; ~45,000 m2 of intake face per Mt (~1.1 km for
+  0.5 Mt), stripping ~75% of the CO2 from the air it processes (Keith et al.
+  2018). Third-party descriptions show rows of contactors "aligned in blocks";
+  no orientation or spacing data published. Holmes & Keith (2012) name
+  "recirculation of outflow gas" as hard to manage in multi-tower systems.
+- *Mammoth (Climeworks):* 72 collector containers stacked three high, paired
+  into V shapes around the process plant, partly to cut piping cost.
+  Climeworks' next generation puts collectors around a central shaft with
+  fans on top, which releases exhaust upward.
+- *10 kt moisture-swing array (China):* laid out with wind-field simulation,
+  the one case found where airflow drove the plant layout.
+- **No plant publishes a year-round, plant-scale self-depletion assessment.**
+  Unit-level recirculation is a known engineering issue; plant-scale
+  depletion in calm, stable nights is not visibly addressed. Cost pressure
+  (piping, land) pushes toward compact layouts, the direction that makes it
+  worse. Internal design studies may exist but are not public.

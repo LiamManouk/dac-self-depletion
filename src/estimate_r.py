@@ -1,4 +1,5 @@
-"""Physical estimate of the recirculation factor r (Step 1 swept it 0.25-1).
+"""Physical estimate of the recirculation factor r (Step 1 swept it 0.25-1),
+and a comparison of layout fixes.
 
 In the box model, r * h is the depth of air that actually dilutes the plant's
 uptake. Here that depth comes from plume dispersion instead: as air crosses a
@@ -38,20 +39,34 @@ WIND_BINS = [2, 3, 5, 6, np.inf]
 DAY = ["AB", "B", "BC", "CD", "D"]
 NIGHT = {"clear": ["F", "F", "E", "D", "D"], "overcast": ["E", "E", "D", "D", "D"]}
 
-Z_RELEASE = 15.0  # m, assumed exhaust/intake height
-SIZE, WIDTH = 500_000, 1_000
+SIZE = 500_000
 FOOTPRINT_KM2_PER_MT = {"compact (0.5 km2/Mt)": 0.5, "spread (1.5 km2/Mt)": 1.5}  # WRI / APS
+
+# Layout fixes, all for 0.5 Mt/yr: (width m, km2 per Mt, release height m).
+LEVERS = {
+    "baseline: 1 km front, compact, 15 m release": (1_000, 0.5, 15),
+    "wide: 3 km front, same area": (3_000, 0.5, 15),
+    "spread: 1 km front, 3x the area": (1_000, 1.5, 15),
+    "tall release: exhaust at 50 m": (1_000, 0.5, 50),
+    "combined: 3 km front, 3x area, 50 m release": (3_000, 1.5, 50),
+}
+
+DEPTH_GRID = 400
 
 
 def sigma_z(cls, x):
     return np.mean([SIGMA_Z[c](x) for c in cls], axis=0)
 
 
-def effective_depth(cls, depth_m, h):
-    """h_eff with 1/h_eff = (1/L) * integral_0^L (x/L) / delta(x) dx."""
-    x = np.linspace(1, depth_m, 400)
-    delta = np.minimum(Z_RELEASE + 2.15 * sigma_z(cls, x), h)
-    return 1.0 / np.trapezoid((x / depth_m) / delta, x / depth_m)
+def effective_depths(classes, h, depth_m, z_release):
+    """h_eff per hour with 1/h_eff = (1/L) * integral_0^L (x/L) / delta(x) dx."""
+    x = np.linspace(1, depth_m, DEPTH_GRID)
+    sz = {c: sigma_z(c, x) for c in set(classes)}
+    out = np.empty(len(h))
+    for k, (c, hh) in enumerate(zip(classes, h)):
+        delta = np.minimum(z_release + 2.15 * sz[c], hh)
+        out[k] = 1.0 / np.trapezoid((x / depth_m) / delta, x / depth_m)
+    return out
 
 
 def stability_classes(weather, lon, night_sky):
@@ -61,32 +76,60 @@ def stability_classes(weather, lon, night_sky):
     return np.where(is_day, np.array(DAY)[bin_idx], np.array(NIGHT[night_sky])[bin_idx]), is_day
 
 
-def main():
-    weather_by_site = fetch_weather_resilient(SITES, "2023-01-01", "2023-12-31")
+def plume_based_loss(weather, lon, size, width, km2_per_mt, z_release, night_sky):
+    h = np.maximum(weather["boundary_layer_height"].to_numpy(), 20.0)
+    depth_m = km2_per_mt * (size / 1e6) * 1e6 / width
+    classes, is_day = stability_classes(weather, lon, night_sky)
+    h_eff = effective_depths(classes, h, depth_m, z_release)
+    w = weather.copy()
+    w["boundary_layer_height"] = h_eff
+    summary = annual_summary(run_hourly(w, size, width, r=1.0))
+    r_eff = h_eff / h
+    return {
+        "plant_depth_m": depth_m,
+        "r_eff_median_day": float(np.median(r_eff[is_day])),
+        "r_eff_median_night": float(np.median(r_eff[~is_day])),
+        **summary,
+    }
+
+
+def estimate_r(weather_by_site):
     rows = []
     for site, (_, lon) in SITES.items():
-        weather = weather_by_site[site]
-        h = np.maximum(weather["boundary_layer_height"].to_numpy(), 20.0)
         for footprint, km2_per_mt in FOOTPRINT_KM2_PER_MT.items():
-            depth_m = km2_per_mt * (SIZE / 1e6) * 1e6 / WIDTH
             for sky in NIGHT:
-                classes, is_day = stability_classes(weather, lon, sky)
-                h_eff = np.array([effective_depth(c, depth_m, hh) for c, hh in zip(classes, h)])
-                w = weather.copy()
-                w["boundary_layer_height"] = h_eff
-                summary = annual_summary(run_hourly(w, SIZE, WIDTH, r=1.0))
-                r_eff = h_eff / h
-                rows.append({
-                    "site": site, "footprint": footprint, "plant_depth_m": depth_m, "night_sky": sky,
-                    "r_eff_median_day": float(np.median(r_eff[is_day])),
-                    "r_eff_median_night": float(np.median(r_eff[~is_day])),
-                    "annual_loss": summary["annual_loss"],
-                    "frac_hours_loss_gt_5pct": summary["frac_hours_loss_gt_5pct"],
-                })
-    out = pd.DataFrame(rows)
-    out.to_csv(RESULTS_DIR / "r_estimate.csv", index=False)
+                rows.append({"site": site, "footprint": footprint, "night_sky": sky,
+                             **plume_based_loss(weather_by_site[site], lon, SIZE, 1_000, km2_per_mt, 15, sky)})
+    return pd.DataFrame(rows)
+
+
+def compare_levers(weather_by_site):
+    rows = []
+    for lever, (width, km2_per_mt, z_release) in LEVERS.items():
+        for site, (_, lon) in SITES.items():
+            for sky in NIGHT:
+                res = plume_based_loss(weather_by_site[site], lon, SIZE, width, km2_per_mt, z_release, sky)
+                rows.append({"lever": lever, "site": site, "night_sky": sky,
+                             "annual_loss": res["annual_loss"],
+                             "frac_hours_loss_gt_5pct": res["frac_hours_loss_gt_5pct"]})
+    return pd.DataFrame(rows)
+
+
+def main():
+    weather_by_site = fetch_weather_resilient(SITES, "2023-01-01", "2023-12-31")
     pd.set_option("display.width", 200)
-    print(out.round(3).to_string(index=False))
+
+    r_est = estimate_r(weather_by_site)
+    r_est.to_csv(RESULTS_DIR / "r_estimate.csv", index=False)
+    print(r_est.round(3).to_string(index=False))
+
+    levers = compare_levers(weather_by_site)
+    levers.to_csv(RESULTS_DIR / "design_levers.csv", index=False)
+    table = levers.pivot_table(index="lever", columns="site", values="annual_loss", aggfunc="mean")
+    table = table.reindex(list(LEVERS))
+    table["mean"] = table.mean(axis=1)
+    print("\nAnnual loss, 0.5 Mt/yr, mean of clear/overcast nights:")
+    print((table * 100).round(1).to_string())
 
 
 if __name__ == "__main__":

@@ -38,6 +38,27 @@ near-ground excess (from `table_2023.parquet`).
   depletion. Both should peak in calm night hours, which would mean the
   plant loses most where nature gives most.
 
+### Deviations from the plan (decided before computing S\*)
+
+1. **Data source.** `table_2023.parquet` was not reachable (it is on the
+   user's computer). Substitute: hourly modelled surface CO2 from the CAMS
+   global forecast, via Open-Meteo's air-quality API. This is model output
+   on a ~40 km grid at 1 ppm resolution, not measurements.
+2. **Year 2025 instead of 2023.** CAMS CO2 on that API starts in Oct 2024,
+   so 2025 is the only full year. Weather is refetched for 2025 so the
+   hourly excess and hourly ventilation match up.
+3. **Excess baseline.** CAMS surface CO2 at the sites runs ~15–25 ppm above
+   the 2025 global mean (only checked at Stratos, absolute values only), so
+   a fixed 420 ppm reference would mostly measure model offset and the
+   global rise since 420 ppm. Instead:
+   `e(t) = CAMS(site, t) - CAMS(remote ocean point at the same latitude, t)`.
+   This cancels the model-wide bias and the north-south CO2 gradient but keeps
+   regional enhancement. Reference points (upwind open ocean): Stratos
+   31.9N 130W; Cypress 30.2N 130W; Mammoth 64.0N 32W; Phlair 52.0N 145W;
+   Berlin 52.5N 25W.
+   **Sensitivity:** `e(t) = site minus its own rolling 30-day 5th percentile`
+   (local clean-air baseline). Reported alongside, not used for the verdict.
+
 ## Step 1 scope
 
 Step 1 only builds and sanity-checks the hourly box model and runs the
